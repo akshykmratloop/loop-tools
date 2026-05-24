@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { TOOLS, CATEGORIES } from '../registry/tools';
 
-export default function Sidebar({ activeTool, onSelect }) {
+export default function Sidebar({ activeTool, onSelect, mobileOpen }) {
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -24,7 +24,7 @@ export default function Sidebar({ activeTool, onSelect }) {
   }, [filtered]);
 
   return (
-    <div className="sidebar">
+    <div className={`sidebar ${mobileOpen ? 'sidebar--open' : ''}`}>
       <div className="sidebar-search">
         <input
           placeholder="Search tools…"
@@ -53,7 +53,7 @@ export default function Sidebar({ activeTool, onSelect }) {
         ))}
         {Object.keys(byCategory).length === 0 && (
           <div style={{ padding: '20px 6px', fontSize: 12, color: 'var(--text3)', textAlign: 'center' }}>
-            No tools match "{query}"
+            No tools match &ldquo;{query}&rdquo;
           </div>
         )}
       </div>

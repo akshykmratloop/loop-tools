@@ -1,7 +1,7 @@
 import { Suspense, useRef, useState } from 'react';
 import ExportModal from './ExportModal';
 
-export default function Playground({ tool }) {
+export default function Playground({ tool, onMenuOpen }) {
   const canvasRef = useRef(null);
   const [showExport, setShowExport] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -13,6 +13,9 @@ export default function Playground({ tool }) {
           <div className="playground-empty-icon">🔧</div>
           <div className="playground-empty-text">No tool selected</div>
           <div className="playground-empty-hint">Pick a tool from the sidebar to start</div>
+          <button className="toolbar-btn playground-empty-pick" onClick={onMenuOpen}>
+            Browse Tools
+          </button>
         </div>
       </div>
     );
@@ -29,7 +32,7 @@ export default function Playground({ tool }) {
         <span className="playground-tool-tag">{tool.tag}</span>
         <div className="playground-toolbar-sep" />
         <button className="toolbar-btn" onClick={() => setFullscreen(f => !f)}>
-          {fullscreen ? '⊡ Exit Fullscreen' : '⊞ Fullscreen'}
+          {fullscreen ? '⊡ Exit' : '⊞ Full'}
         </button>
         <button className="toolbar-btn primary" onClick={() => setShowExport(true)}>
           ↑ Export

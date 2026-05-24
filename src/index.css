@@ -35,18 +35,48 @@ html, body, #root { height: 100%; font-family: 'Inter', system-ui, -apple-system
   padding: 0 16px; gap: 12px; flex-shrink: 0; z-index: 100;
 }
 
+/* Hamburger button — hidden on desktop, shown on mobile */
+.header-menu-btn {
+  display: none; width: 32px; height: 32px; background: none; border: none;
+  cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0;
+  border-radius: 6px; transition: background 0.15s;
+}
+.header-menu-btn:hover { background: var(--surface2); }
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block; width: 18px; height: 2px;
+  background: var(--text2); border-radius: 1px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  position: relative;
+}
+.hamburger::before,
+.hamburger::after { content: ''; position: absolute; left: 0; }
+.hamburger::before { top: -5px; }
+.hamburger::after  { top:  5px; }
+.hamburger.open { background: transparent; }
+.hamburger.open::before { transform: rotate(45deg) translate(3.5px, 3.5px); }
+.hamburger.open::after  { transform: rotate(-45deg) translate(3.5px, -3.5px); }
+
 .header-logo { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
 .header-logo span { color: var(--accent); }
 .header-sep { flex: 1; }
 .header-count { font-size: 11px; color: var(--text3); letter-spacing: 0.04em; }
 
-.app-body { display: flex; flex: 1; overflow: hidden; }
+.app-body { display: flex; flex: 1; overflow: hidden; position: relative; }
+
+/* Overlay backdrop for mobile sidebar */
+.sidebar-backdrop {
+  display: none; position: fixed; inset: 0; top: var(--header-h);
+  background: rgba(0,0,0,0.6); z-index: 49; backdrop-filter: blur(2px);
+}
 
 .sidebar {
   width: var(--sidebar-w);
   background: var(--surface);
   border-right: 1px solid var(--border);
   display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
+  transition: transform 0.25s ease;
 }
 
 .sidebar-search { padding: 12px; border-bottom: 1px solid var(--border); }
@@ -92,6 +122,7 @@ html, body, #root { height: 100%; font-family: 'Inter', system-ui, -apple-system
 .playground-empty-icon { font-size: 40px; opacity: 0.4; }
 .playground-empty-text { font-size: 14px; }
 .playground-empty-hint { font-size: 12px; }
+.playground-empty-pick { display: none; }
 
 .playground-toolbar {
   height: 44px; background: var(--surface); border-bottom: 1px solid var(--border);
@@ -168,4 +199,34 @@ html, body, #root { height: 100%; font-family: 'Inter', system-ui, -apple-system
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile layout (≤ 768px) ── */
+@media (max-width: 768px) {
+  .header-menu-btn { display: flex; }
+
+  .sidebar {
+    position: fixed; left: 0; top: var(--header-h);
+    width: min(var(--sidebar-w), 85vw);
+    height: calc(100dvh - var(--header-h));
+    z-index: 50; transform: translateX(-110%);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  }
+  .sidebar.sidebar--open { transform: translateX(0); }
+
+  .sidebar-backdrop { display: block; }
+
+  .playground-empty-pick { display: flex; margin-top: 4px; }
+
+  .playground-tool-tag { display: none; }
+
+  .toolbar-btn { padding: 0 8px; font-size: 10px; }
+}
+
+/* ── Small phones (≤ 420px) ── */
+@media (max-width: 420px) {
+  .app-header { padding: 0 10px; gap: 8px; }
+  .header-count { display: none; }
+  .playground-toolbar { padding: 0 8px; gap: 6px; }
+  .playground-tool-name { font-size: 12px; }
 }
