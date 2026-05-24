@@ -291,3 +291,27 @@
 
 /* ── Glass Effect ── */
 .ge-wrap { width: 100%; height: 100%; background: #000; position: relative; }
+
+/* ── AsciiEngine peek / reveal ── */
+.ae-real-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  pointer-events: none; opacity: 0;
+  transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 4200ms ease-out;
+  transform: scale(1.02);
+}
+.ae-real-img.ae-active { opacity: 1; transform: scale(1.0); }
+.ae-peek-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  pointer-events: none; opacity: 0;
+  transition: opacity 220ms ease;
+  --mx: 50%; --my: 50%;
+  -webkit-mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.85) 40%, transparent 80%);
+          mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.85) 40%, transparent 80%);
+}
+.ae-stage.ae-peeking .ae-peek-img { opacity: 1; }
+.ae-stage.ae-in-reveal .ae-peek-img { opacity: 0 !important; }
+.ae-stage.ae-in-reveal pre { opacity: 0; }
